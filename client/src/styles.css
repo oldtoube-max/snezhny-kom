@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@theme {
+  --color-sky: #8ccbf0;
+  --color-frost: #d9eefa;
+  --color-ink: #1c2747;
+  --color-dim: #4b5878;
+  --color-wool: #c81e3e;
+  --color-wooldeep: #9c1430;
+  --color-pine: #17694f;
+  --font-display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --font-sans: 'Golos Text', system-ui, sans-serif;
+}
+:root { color-scheme: light; }
+html { background: #fff; }
+body { margin: 0; color: var(--color-ink); font: 16px/1.45 var(--font-sans); overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+/* Вязаная кнопка: полоса скандинавского узора по нижнему краю */
+.knit {
+  background: var(--color-wool) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 0h3v3H0zM3 3h3v3H3zM6 6h3v3H6zM9 9h6v3H9zM15 6h3v3h-3zM18 3h3v3h-3zM21 0h3v3h-3zM9 0h6v3H9z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E") bottom 5px center / 24px 12px repeat-x;
+  color: #fff; border-radius: 18px; padding: 13px 18px 25px; font: 18px/1.2 var(--font-display); width: 100%;
+  box-shadow: 0 5px 0 var(--color-wooldeep); transition: transform .08s, box-shadow .08s;
+}
+.knit:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--color-wooldeep); }
+.knit:disabled { background-color: #7c869f; box-shadow: 0 5px 0 #5d6780; }
+.soft { background: var(--color-frost); border-radius: 14px; min-height: 48px; padding: 8px 12px; font-weight: 600; font-size: 15px; line-height: 1.2; }
+.soft:active:not(:disabled) { background: #bfe1f5; }
+.soft:disabled { color: var(--color-dim); }
+.flake { position: absolute; top: -20px; width: 10px; height: 10px; border-radius: 50%; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(500deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .flake { display: none; } }
